@@ -1,0 +1,3 @@
+import { Module } from '@nestjs/common'; import { TypeOrmModule } from '@nestjs/typeorm'; import { JwtModule } from '@nestjs/jwt';
+import { User } from '../users/user.entity'; import { AuthController } from './auth.controller'; import { AuthService } from './auth.service'; import { JwtAuthGuard } from '../common/jwt-auth.guard';
+@Module({ imports: [TypeOrmModule.forFeature([User]), JwtModule.register({ secret: process.env.JWT_SECRET || 'development_secret_change_me', signOptions: { expiresIn: process.env.JWT_EXPIRES_IN || '1d' } })], controllers: [AuthController], providers: [AuthService, JwtAuthGuard], exports: [JwtAuthGuard, JwtModule] }) export class AuthModule {}
